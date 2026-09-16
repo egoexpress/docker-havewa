@@ -15,8 +15,6 @@ services:
   app:
     image: ghcr.io/fgilde/hausverwaltung:latest
     restart: unless-stopped
-    ports:
-      - "3000:3000"
     environment:
       - DATABASE_URL=postgresql://havewa:${DB_PASSWORD:-SecretPassword}@db:5432/havewa?schema=public
       - AUTH_SECRET=${AUTH_SECRET:-AuthSecret}

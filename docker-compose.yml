@@ -18,6 +18,10 @@ services:
     environment:
       - DATABASE_URL=postgresql://havewa:${DB_PASSWORD:-SecretPassword}@db:5432/havewa?schema=public
       - AUTH_SECRET=${AUTH_SECRET:-AuthSecret}
+      - VIRTUAL_HOST=${VIRTUAL_HOST:-havewa.example.com}
+      - VIRTUAL_PORT=3000
+      - LETSENCRYPT_HOST=${LETSENCRYPT_HOST:-havewa.example.com}
+      - LETSENCRYPT_EMAIL=${LETSENCRYPT_EMAIL:-user@example.com}
     depends_on:
       - db
     volumes:

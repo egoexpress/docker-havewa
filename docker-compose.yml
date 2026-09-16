@@ -1,0 +1,39 @@
+services:
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: havewa
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-SecretPassword}
+      POSTGRES_DB: havewa
+    volumes:
+      - db:/var/lib/postgresql/data
+    networks:
+      - backend
+
+  app:
+    image: ghcr.io/fgilde/hausverwaltung:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=postgresql://havewa:${DB_PASSWORD:-SecretPassword}@db:5432/havewa?schema=public
+      - AUTH_SECRET=${AUTH_SECRET:-AuthSecret}
+    depends_on:
+      - db
+    volumes:
+      - data:/app/storage
+    networks:
+      - backend
+      - frontend
+
+volumes:
+  db:
+  data:
+
+networks:
+  backend:
+  frontend:
+    name: proxy_frontend
+    external: true
